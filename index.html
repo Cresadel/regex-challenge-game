@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Regex Challenge Game</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+</head>
+
+<body>
+
+    <!-- BACKGROUND DECORATION -->
+
+    <div class="bg-decoration bg-one"></div>
+    <div class="bg-decoration bg-two"></div>
+    <div class="bg-decoration bg-three"></div>
+    <div class="bg-decoration bg-four"></div>
+
+
+    <!-- GAME CONTAINER -->
+
+    <main class="game-container">
+
+
+        <!-- =========================================
+             WELCOME SCREEN
+        ========================================== -->
+
+        <section
+            id="welcome-screen"
+            class="screen welcome-screen"
+        >
+
+            <div class="welcome-icon">
+                <span>&lt;/&gt;</span>
+            </div>
+
+
+            <div class="welcome-label">
+                REGEX CHALLENGE
+            </div>
+
+
+            <h1>
+                Regex Challenge Game
+            </h1>
+
+
+            <p class="welcome-subtitle">
+                Test your skills in Regular Expressions!
+            </p>
+
+
+            <div class="instructions">
+
+                <div class="instruction-item">
+
+                    <div class="instruction-icon">
+                        ?
+                    </div>
+
+                    <p>
+                        A regular expression will be shown.
+                        Type a string that matches the pattern.
+                    </p>
+
+                </div>
+
+
+                <div class="instruction-item">
+
+                    <div class="instruction-icon">
+                        30
+                    </div>
+
+                    <p>
+                        You have
+                        <strong>30 seconds</strong>
+                        for every challenge.
+                    </p>
+
+                </div>
+
+
+                <div class="instruction-item">
+
+                    <div class="instruction-icon">
+                        ★
+                    </div>
+
+                    <p>
+                        Answer faster to earn
+                        <strong>more points!</strong>
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- RULES -->
+
+            <div class="rules">
+
+                <div class="rule">
+
+                    <span>10</span>
+
+                    <p>
+                        Maximum points
+                        <br>
+                        per challenge
+                    </p>
+
+                </div>
+
+
+                <div class="rule">
+
+                    <span>30s</span>
+
+                    <p>
+                        Time limit
+                        <br>
+                        per challenge
+                    </p>
+
+                </div>
+
+
+                <div class="rule">
+
+                    <span>10</span>
+
+                    <p>
+                        Total
+                        <br>
+                        challenges
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <button
+                id="start-btn"
+                class="primary-btn"
+            >
+                Start Game
+                <span class="button-arrow">→</span>
+            </button>
+
+        </section>
+
+
+        <!-- =========================================
+             GAME SCREEN
+        ========================================== -->
+
+        <section
+            id="game-screen"
+            class="screen game-screen hidden"
+        >
+
+            <!-- TOP BAR -->
+
+            <div class="top-bar">
+
+
+                <div class="stat">
+
+                    <div class="stat-icon">
+                        ◆
+                    </div>
+
+                    <div class="stat-info">
+
+                        <span class="stat-label">
+                            CHALLENGE
+                        </span>
+
+                        <strong id="challenge-number">
+                            1 / 10
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat">
+
+                    <div class="stat-icon">
+                        ★
+                    </div>
+
+                    <div class="stat-info">
+
+                        <span class="stat-label">
+                            SCORE
+                        </span>
+
+                        <strong id="score">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat">
+
+                    <div class="stat-icon timer-icon">
+                        ◷
+                    </div>
+
+                    <div class="stat-info">
+
+                        <span class="stat-label">
+                            TIME
+                        </span>
+
+                        <div class="time-value">
+
+                            <strong id="timer">
+                                30
+                            </strong>
+
+                            <span class="seconds">
+                                s
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- TIMER -->
+
+            <div class="timer-container">
+
+                <div
+                    id="timer-bar"
+                    class="timer-bar"
+                ></div>
+
+            </div>
+
+
+            <!-- GAME TITLE -->
+
+            <div class="challenge-heading">
+
+                <span>
+                    YOUR NEXT CHALLENGE
+                </span>
+
+                <h2>
+                    Match this Regular Expression
+                </h2>
+
+            </div>
+
+
+            <!-- REGEX -->
+
+            <div class="regex-box">
+
+                <span
+                    id="regex-display"
+                    class="regex-display"
+                >
+                    ^[a-z]+$
+                </span>
+
+            </div>
+
+
+            <!-- DESCRIPTION -->
+
+            <p
+                id="regex-description"
+                class="regex-description"
+            >
+                Only lowercase letters are allowed.
+            </p>
+
+
+            <!-- ANSWER -->
+
+            <div class="answer-area">
+
+                <label for="answer-input">
+                    YOUR ANSWER
+                </label>
+
+
+                <input
+                    type="text"
+                    id="answer-input"
+                    placeholder="Type your answer here..."
+                    autocomplete="off"
+                    spellcheck="false"
+                >
+
+
+                <button
+                    id="submit-btn"
+                    class="primary-btn submit-button"
+                >
+                    Check Answer
+                    <span class="button-arrow">→</span>
+                </button>
+
+            </div>
+
+
+            <!-- FEEDBACK -->
+
+            <div
+                id="feedback"
+                class="feedback"
+            ></div>
+
+
+            <!-- EXPLANATION -->
+
+            <div
+                id="explanation"
+                class="explanation hidden"
+            >
+
+                <div class="explanation-title">
+
+                    <div class="why-icon">
+                        ?
+                    </div>
+
+                    <h3>
+                        Why?
+                    </h3>
+
+                </div>
+
+
+                <p id="wrong-reason"></p>
+
+
+                <div class="correct-example">
+
+                    <strong>
+                        Correct Example
+                    </strong>
+
+
+                    <div
+                        id="correct-example"
+                        class="example-code"
+                    ></div>
+
+                </div>
+
+
+                <p
+                    id="correct-explanation"
+                    class="correct-explanation"
+                ></p>
+
+            </div>
+
+
+            <!-- NEXT -->
+
+            <button
+                id="next-btn"
+                class="next-btn hidden"
+            >
+                Next Challenge
+                <span>→</span>
+            </button>
+
+        </section>
+
+
+        <!-- =========================================
+             END SCREEN
+        ========================================== -->
+
+        <section
+            id="end-screen"
+            class="screen end-screen hidden"
+        >
+
+            <div class="complete-icon">
+                ★
+            </div>
+
+
+            <div class="complete-label">
+                CHALLENGE COMPLETE
+            </div>
+
+
+            <h1>
+                Game Complete!
+            </h1>
+
+
+            <p class="final-subtitle">
+                Your final score is:
+            </p>
+
+
+            <div class="final-score">
+
+                <span id="final-score">
+                    0
+                </span>
+
+                <span class="score-total">
+                    / 100
+                </span>
+
+            </div>
+
+
+            <p
+                id="final-message"
+                class="final-message"
+            >
+                Great job!
+            </p>
+
+
+            <!-- SCORE SUMMARY -->
+
+            <div class="score-summary">
+
+                <div class="summary-item">
+
+                    <strong id="correct-count">
+                        0
+                    </strong>
+
+                    <span>
+                        Correct
+                    </span>
+
+                </div>
+
+
+                <div class="summary-item">
+
+                    <strong id="wrong-count">
+                        0
+                    </strong>
+
+                    <span>
+                        Wrong
+                    </span>
+
+                </div>
+
+
+                <div class="summary-item">
+
+                    <strong id="total-challenges">
+                        10
+                    </strong>
+
+                    <span>
+                        Challenges
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <button
+                id="restart-btn"
+                class="primary-btn"
+            >
+                Play Again
+                <span class="button-arrow">↻</span>
+            </button>
+
+        </section>
+
+    </main>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
